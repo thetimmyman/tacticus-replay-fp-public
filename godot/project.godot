@@ -1,0 +1,26 @@
+; Tacticus replay — first-person battlefield walk (grey-box).
+;
+; Run:  replay-fp export out/REPLAY11.timeline.json -o godot/data/bundle.json
+;       then open this project.
+;
+; The bundle is the renderer's whole world. This project derives NOTHING —
+; positions, lifespans, HP and art bindings all arrive pre-baked from the
+; tested Python model. GDScript only bisects and lerps.
+
+config_version=5
+
+[application]
+
+config/name="Tacticus Replay — First Person"
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.4", "Forward Plus")
+
+[display]
+
+window/size/viewport_width=1600
+window/size/viewport_height=900
+
+[rendering]
+
+lights_and_shadows/directional_shadow/soft_shadow_filter_quality=2
+environment/defaults/default_clear_color=Color(0.04, 0.045, 0.06, 1)

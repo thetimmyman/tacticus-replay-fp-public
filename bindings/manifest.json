@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "_readme": [
+    "Binds units to art. Adding a model is a manifest edit, never a code edit.",
+    "Match precedence: unit_id > static_unit_id > unit_type > team > placeholder.",
+    "Set \"placeholder\": true on grey-box stand-ins so coverage reporting stays",
+    "honest — they bind and render, but still report as art-not-yet-made.",
+    "Model paths are resolved by the renderer against the (gitignored) assets/ root;",
+    "a 'scheme://' path is a renderer primitive and is never looked up on disk.",
+    "",
+    "`replay-fp models` extracts the real game meshes into a library, and the",
+    "exporter upgrades any PLACEHOLDER binding below to the matching model. A",
+    "non-placeholder binding is treated as a deliberate override and is left",
+    "alone — so the entries here are the fallback for units the game build has",
+    "no model for, plus anywhere you want to overrule the extracted art."
+  ],
+
+  "placeholder": {
+    "model": "placeholder://capsule",
+    "scale": 1.0,
+    "eye_height": 1.7,
+    "label": "UNBOUND"
+  },
+
+  "bindings": [
+    {
+      "match": { "unit_type": "boss" },
+      "model": "placeholder://block",
+      "scale": 1.8,
+      "eye_height": 6.0,
+      "tint": "#8e2f2f",
+      "label": "BOSS",
+      "placeholder": true
+    },
+    {
+      "match": { "unit_type": "summon" },
+      "model": "placeholder://capsule",
+      "scale": 0.7,
+      "eye_height": 1.2,
+      "tint": "#7ac0a0",
+      "label": "summon",
+      "placeholder": true
+    },
+    {
+      "match": { "unit_type": "npc" },
+      "model": "placeholder://capsule",
+      "scale": 0.9,
+      "tint": "#b06a3b",
+      "label": "npc",
+      "placeholder": true
+    },
+    {
+      "match": { "team": "player" },
+      "model": "placeholder://capsule",
+      "scale": 1.0,
+      "eye_height": 1.75,
+      "tint": "#4a90d9",
+      "label": "player",
+      "placeholder": true
+    },
+    {
+      "match": { "team": "boss" },
+      "model": "placeholder://capsule",
+      "scale": 1.0,
+      "tint": "#c0392b",
+      "label": "enemy",
+      "placeholder": true
+    }
+  ]
+}

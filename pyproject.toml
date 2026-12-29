@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tacticus-replay-fp"
+version = "0.1.0"
+description = "Turn a captured Tacticus replay into an engine-agnostic first-person playback timeline"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+# Reading Unity asset bundles is only needed to *extract* models and board art.
+# Playback itself consumes the baked bundle and stays dependency-free, so a
+# machine without the game files can still run the whole test suite.
+extract = ["UnityPy", "Pillow"]
+# jsonschema is not used here: the engine's converter imports it, so the tests
+# that import convert_replay need it whenever an engine checkout is present.
+dev = ["pytest", "ruff", "jsonschema"]
+
+[project.scripts]
+replay-fp = "replay_fp.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# Error-only lint gate: syntax errors (E9), comparisons that are bugs (F63),
+# misplaced statements (F7) and undefined names (F82). No style rules.
+[tool.ruff.lint]
+select = ["E9", "F63", "F7", "F82"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

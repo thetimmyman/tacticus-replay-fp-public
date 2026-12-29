@@ -1,0 +1,53 @@
+# ---------------------------------------------------------------------------
+# Game assets and captured game data NEVER enter git history.
+# Binary bloat is permanent, and extracted Snowprint/GW art is not ours to
+# redistribute. Keep this list ahead of the first commit, not after.
+# ---------------------------------------------------------------------------
+assets/
+extracted/
+*.replay.txt
+REPLAY*.txt
+*.fbx
+*.glb
+*.gltf
+*.blend
+*.blend1
+*.png
+*.jpg
+*.jpeg
+*.tga
+*.dds
+*.psd
+*.wav
+*.ogg
+*.mp3
+*.uasset
+*.umap
+# Baked model buffers — extracted game geometry, reproducible from the build.
+*.mesh
+*.webp
+
+# Generated timelines (reproducible from a replay + the engine bridge)
+out/
+*.timeline.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# Godot
+.godot/
+godot/data/
+
+export_presets.cfg
+
+# Editors / OS
+.DS_Store
+*.swp
+.idea/
